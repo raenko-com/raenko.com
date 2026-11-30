@@ -2,9 +2,10 @@
 import './Guarantees.css';
 import { Title } from 'src/components';
 import DocumentIcon from 'src/assets/images/document.svg';
-import ComputerIcon from 'src/assets/images/computer.svg';
 import CodeIcon from 'src/assets/images/code.svg';
-import DevicesIcon from 'src/assets/images/devices.svg';
+import RaenkoLaptop from 'src/assets/images/RaenkoLaptop.png?url';
+import RaenkoTablet from 'src/assets/images/RaenkoTablet.png?url';
+import RaenkoPhone from 'src/assets/images/RaenkoPhone.png?url';
 ---
 
 <section class="guarantees">
@@ -43,9 +44,9 @@ import DevicesIcon from 'src/assets/images/devices.svg';
         </div>
         <div class="guarantee guarantee-third">
             <div class="guarantee-icon-wrapper">
-                <img src="/src/assets/images/RaenkoLaptop.png" alt="Phone illustration" class="guarantee-big-icon" />
-                <img src="/src/assets/images/RaenkoTablet.png" alt="Phone illustration" class="guarantee-big-icon" />
-                <img src="/src/assets/images/RaenkoPhone.png" alt="Phone illustration" class="guarantee-big-icon" />
+                <img src={RaenkoLaptop} alt="Laptop illustration" class="guarantee-big-icon" />
+                <img src={RaenkoTablet} alt="Tablet illustration" class="guarantee-big-icon" />
+                <img src={RaenkoPhone} alt="Phone illustration" class="guarantee-big-icon" />
             </div>
             <div class="guarantee-title-wrapper">
                 <h3>Работает на любых устройствах</h3>

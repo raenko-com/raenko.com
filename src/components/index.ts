@@ -3,6 +3,7 @@ export { Footer } from './Footer/index';
 export { Banner } from './Banner/index';
 export { Title } from './Title/index';
 export { Services } from './Services/index';
+export { Examples } from './Examples/index';
 export { Process } from './Process/index';
 export { Guarantees } from './Guarantees/index';
 export { Questions } from './Questions/index';

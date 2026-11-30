@@ -1,0 +1,89 @@
+---
+import "./Examples.css";
+import Example from "./Example.astro";
+import { Title } from "src/components";
+import { data } from "src/data";
+import ArrowRight from "src/assets/images/arrow-right.svg";
+---
+
+<section class="examples-section" id="examples" aria-label="Примеры работ">
+  <div class="examples-container" data-examples-carousel>
+    <Title
+      text="Примеры работ"
+      subtitle="Сайты и цифровые решения для задач бизнеса"
+    />
+
+    <div class="examples-slider">
+      <div class="examples-track" data-examples-track>
+        {
+          data.examples.map((example) => (
+            <Example
+              title={example.title}
+              image={example.image}
+              imageAlt={example.imageAlt}
+              description={example.description}
+              tags={example.tags}
+            />
+          ))
+        }
+      </div>
+      {data.examples.length > 1 && (
+        <>
+          <button
+            class="examples-arrow examples-arrow-prev"
+            type="button"
+            data-examples-prev
+            aria-label="Предыдущий пример"
+          >
+            <ArrowRight />
+          </button>
+          <button
+            class="examples-arrow examples-arrow-next"
+            type="button"
+            data-examples-next
+            aria-label="Следующий пример"
+          >
+            <ArrowRight />
+          </button>
+        </>
+      )}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-examples-carousel]").forEach((carousel) => {
+    const track = carousel.querySelector<HTMLElement>("[data-examples-track]");
+    const previous = carousel.querySelector<HTMLButtonElement>("[data-examples-prev]");
+    const next = carousel.querySelector<HTMLButtonElement>("[data-examples-next]");
+
+    if (!track || !previous || !next) return;
+
+    const cards = Array.from(track.children);
+    const getStep = () => {
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return (cards[0]?.getBoundingClientRect().width ?? 0) + gap;
+    };
+
+    let targetIndex = 0;
+    let scrollTimeout = 0;
+
+    const scrollByCard = (direction: -1 | 1) => {
+      const step = getStep();
+      if (!step || cards.length < 2) return;
+
+      targetIndex = (targetIndex + direction + cards.length) % cards.length;
+      track.scrollTo({ left: targetIndex * step, behavior: "smooth" });
+    };
+
+    previous.addEventListener("click", () => scrollByCard(-1));
+    next.addEventListener("click", () => scrollByCard(1));
+    track.addEventListener("scroll", () => {
+      window.clearTimeout(scrollTimeout);
+      scrollTimeout = window.setTimeout(() => {
+        const step = getStep();
+        targetIndex = step ? Math.round(track.scrollLeft / step) : 0;
+      }, 120);
+    }, { passive: true });
+  });
+</script>

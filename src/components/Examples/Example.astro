@@ -1,0 +1,27 @@
+---
+export interface ExampleProps {
+  title: string;
+  image: string;
+  imageAlt: string;
+  description: string;
+  tags: string[];
+}
+
+const { title, image, imageAlt, description, tags } =
+  Astro.props as ExampleProps;
+---
+
+<article class="example-card">
+  <div class="example-visual">
+    <img src={image} alt={imageAlt} loading="lazy" decoding="async" />
+  </div>
+  <div class="example-content">
+    <div class="example-info">
+      <h3 class="example-title">{title}</h3>
+      <p class="example-description">{description}</p>
+    </div>
+    <ul class="example-tags" aria-label="Тип проекта">
+      {tags.map((tag) => <li class="example-tag">{tag}</li>)}
+    </ul>
+  </div>
+</article>

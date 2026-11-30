@@ -27,7 +27,7 @@ import logo from "src/assets/images/logo.png?url";
     <h3 class="footer-title">Документы</h3>
     <a class="footer-text" href="/privacy-policy">Политика конфиденциальности</a
     >
-    <a class="footer-text" href="/personal-data-policy"
+    <a class="footer-text" href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}policy/`}
       >Политика обработки персональных данных</a
     >
   </div>

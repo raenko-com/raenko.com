@@ -125,3 +125,13 @@
     opacity: 0.65;
     transform: none;
 }
+
+.feedback-policy-link {
+    color: var(--secondary-color);
+    text-decoration: underline;
+}
+
+.feedback-policy-link:focus-visible {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 3px;
+}

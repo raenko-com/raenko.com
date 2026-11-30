@@ -2,6 +2,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 24px;
     padding: clamp(15px, 5vw, 50px);
     max-width: 1440px;
     width: 100%;
@@ -79,11 +80,6 @@
 .banner-secondary-action:hover {
     border: 2px solid var(--secondary-color);
     color: var(--secondary-color);
-}
-
-.banner-image {
-    max-width: 600px;
-    width: clamp(300px, 50%, 600px);
 }
 
 @media (max-width: 900px) {

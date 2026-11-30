@@ -1,0 +1,432 @@
+<div class="scene" aria-hidden="true">
+  <div class="scene-orbit"></div>
+  <div class="scard s-site">
+    <div class="s-bar">
+      <i></i>
+      <i></i>
+      <i></i>
+    </div>
+    <div class="s-line w60"></div>
+    <div class="s-hero">
+      <i></i>
+      <i></i>
+      <i></i>
+    </div>
+    <div class="s-line w80"></div>
+    <div class="s-line w40"></div>
+    <div class="s-line s-line--acc w30"></div>
+  </div>
+  <div class="scard s-tg">
+    <div class="s-tg-h">
+      <span class="s-ava">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4 4v-4A2 2 0 0 1 5 14z" />
+          <path d="M9.5 10h.01M14.5 10h.01" />
+        </svg>
+      </span>
+      <div class="s-hd">
+        <div class="s-line w70"></div>
+        <div class="s-line s-line--sm w40"></div>
+      </div>
+    </div>
+    <div class="s-msg">
+      <span class="s-new"></span>
+      <div class="s-line w90"></div>
+      <div class="s-line w60"></div>
+    </div>
+    <div class="s-msg s-msg--me">
+      <div class="s-line w70"></div>
+    </div>
+  </div>
+  <div class="scard s-crm">
+    <div class="s-line s-line--b w40"></div>
+    <div class="s-row">
+      <div class="s-line w60"></div>
+      <i class="st st-new"></i>
+    </div>
+    <div class="s-row">
+      <div class="s-line w70"></div>
+      <i class="st st-work"></i>
+    </div>
+    <div class="s-row">
+      <div class="s-line w50"></div>
+      <i class="st st-done"></i>
+    </div>
+  </div>
+  <div class="scard s-ai">
+    <span class="ico">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" />
+        <path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" />
+      </svg>
+    </span>
+    <span class="s-wave">
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+    </span>
+  </div>
+</div>
+
+<style>
+  .scene {
+    --primary: var(--secondary-color);
+    --accent: var(--main-color);
+    --on-accent: var(--secondary-deep-color);
+    --card: var(--background-color);
+    --soft: var(--background-secondary-color);
+    --ink: var(--text-color);
+    --line: color-mix(in srgb, var(--secondary-color) 15%, var(--card));
+    --shadow: 0 16px 40px rgb(34 28 92 / 14%);
+  }
+  .scene svg {
+    color: inherit;
+  }
+  .scene {
+    position: relative;
+    aspect-ratio: 1/0.92;
+    min-height: 320px;
+    max-width: 560px;
+    width: 100%;
+    flex: 0 0 46%;
+    pointer-events: none;
+    user-select: none;
+  }
+  @keyframes orbit-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes card-float {
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+  .scene-orbit {
+    position: absolute;
+    inset: 6% 4%;
+    border: 2px dashed color-mix(in srgb, var(--primary) 30%, transparent);
+    border-radius: 50%;
+    animation: orbit-spin 60s linear infinite;
+  }
+  .scene-orbit::after {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  .scard {
+    position: absolute;
+    padding: 14px;
+    border-radius: 20px;
+    background: var(--card);
+    box-shadow:
+      var(--shadow),
+      0 0 0 1px var(--line);
+    animation: card-float 7s ease-in-out infinite;
+    cursor: default;
+  }
+  .s-site {
+    left: 0;
+    top: 6%;
+    width: 58%;
+    animation-delay: -1s;
+  }
+  .s-bar {
+    display: flex;
+    gap: 5px;
+    margin: -2px 0 12px;
+  }
+  .s-bar i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--line);
+  }
+  .s-bar i:first-child {
+    background: var(--primary);
+  }
+  .s-line {
+    height: 10px;
+    border-radius: 6px;
+    background: var(--line);
+    margin: 7px 0;
+  }
+  .s-line--sm {
+    height: 7px;
+  }
+  .s-line--b {
+    height: 12px;
+    background: color-mix(in srgb, var(--ink) 22%, transparent);
+  }
+  .s-line--acc {
+    height: 12px;
+    background: var(--accent);
+  }
+  .w30 {
+    width: 30%;
+  }
+  .w40 {
+    width: 40%;
+  }
+  .w50 {
+    width: 50%;
+  }
+  .w60 {
+    width: 60%;
+  }
+  .w70 {
+    width: 70%;
+  }
+  .w80 {
+    width: 80%;
+  }
+  .w90 {
+    width: 90%;
+  }
+  .s-hero {
+    position: relative;
+    height: 68px;
+    margin: 10px 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: linear-gradient(
+      120deg,
+      var(--primary),
+      color-mix(in srgb, var(--primary) 50%, var(--accent))
+    );
+  }
+  .s-hero i {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.22);
+  }
+  .s-hero i:nth-child(1) {
+    width: 46px;
+    height: 46px;
+    right: 14%;
+    top: -10px;
+  }
+  .s-hero i:nth-child(2) {
+    width: 22px;
+    height: 22px;
+    right: 34%;
+    bottom: 8px;
+    background: var(--accent);
+    opacity: 0.9;
+  }
+  .s-hero i:nth-child(3) {
+    left: 12px;
+    top: 16px;
+    width: 38%;
+    height: 9px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.55);
+    box-shadow: 0 16px 0 -1px rgba(255, 255, 255, 0.3);
+  }
+  .s-tg {
+    right: 0;
+    top: 30%;
+    width: 50%;
+    animation-delay: -3s;
+  }
+  .s-tg-h {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .s-hd {
+    flex: 1;
+  }
+  .s-hd .s-line {
+    margin: 5px 0;
+  }
+  .s-ava {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+  }
+  .s-ava svg {
+    width: 18px;
+    height: 18px;
+  }
+  .s-msg {
+    position: relative;
+    padding: 8px 12px 6px;
+    border-radius: 14px 14px 14px 4px;
+    background: var(--soft);
+  }
+  .s-msg .s-line {
+    background: color-mix(in srgb, var(--ink) 12%, transparent);
+    margin: 5px 0;
+  }
+  .s-msg--me {
+    margin: 8px 0 0 30%;
+    border-radius: 14px 14px 4px 14px;
+    background: color-mix(in srgb, var(--primary) 14%, var(--card));
+  }
+  .s-msg--me .s-line {
+    width: 100%;
+    background: color-mix(in srgb, var(--primary) 30%, transparent);
+  }
+  .s-new {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--primary);
+    animation: notification-pulse 1.6s infinite;
+  }
+  .s-crm {
+    left: 4%;
+    bottom: 0;
+    width: 54%;
+    animation-delay: -5s;
+  }
+  .s-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 0;
+    border-top: 1px solid var(--line);
+  }
+  .s-crm > .s-line {
+    margin: 2px 0 8px;
+  }
+  .s-row .s-line {
+    margin: 0;
+  }
+  .s-row:first-of-type {
+    border-top: 0;
+  }
+  .st {
+    flex: none;
+    width: 44px;
+    height: 16px;
+    border-radius: 999px;
+  }
+  .st-new {
+    background: var(--accent);
+  }
+  .st-work {
+    background: color-mix(in srgb, var(--primary) 35%, transparent);
+  }
+  .st-done {
+    background: var(--primary);
+  }
+  .s-ai {
+    right: 2%;
+    bottom: 6%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px 10px 10px;
+    border-radius: 999px;
+    animation-delay: -2s;
+  }
+  .s-ai .ico {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .s-ai .ico svg {
+    width: 18px;
+    height: 18px;
+  }
+  .s-wave {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+  }
+  .s-wave i {
+    width: 4px;
+    height: 40%;
+    border-radius: 2px;
+    background: var(--primary);
+    animation: signal-wave 1.2s ease-in-out infinite;
+  }
+  .s-wave i:nth-child(2) {
+    animation-delay: -0.2s;
+  }
+  .s-wave i:nth-child(3) {
+    animation-delay: -0.4s;
+  }
+  .s-wave i:nth-child(4) {
+    animation-delay: -0.6s;
+  }
+  .s-wave i:nth-child(5) {
+    animation-delay: -0.8s;
+  }
+  @keyframes signal-wave {
+    50% {
+      height: 100%;
+    }
+  }
+
+  @keyframes notification-pulse {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 60%, transparent);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 10px transparent;
+    }
+  }
+  @media (max-width: 900px) {
+    .scene {
+      flex: auto;
+      margin-top: 20px;
+    }
+  }
+  @media (max-width: 640px) {
+    .scene {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scene-orbit,
+    .scard,
+    .s-new,
+    .s-wave i {
+      animation: none;
+    }
+  }
+</style>

@@ -1,7 +1,7 @@
 ---
 import "./Banner.css";
 import { data } from "src/data";
-import hero from "src/assets/images/hero.svg?url";
+import HeroScene from "./HeroScene.astro";
 import checkIcon from "src/assets/images/check.svg?url";
 ---
 
@@ -13,7 +13,7 @@ import checkIcon from "src/assets/images/check.svg?url";
     </p>
     <div class="banner-buttons">
       <a href="#feedback" class="banner-main-action banner-action">Рассчитать стоимость</a>
-      <a href="#" class="banner-secondary-action banner-action"
+      <a href="#examples" class="banner-secondary-action banner-action"
         >Смотреть примеры</a
       >
     </div>
@@ -26,5 +26,5 @@ import checkIcon from "src/assets/images/check.svg?url";
       ))}
     </div>
   </div>
-  <img class="banner-image" src={hero} alt="Banner Image" />
+  <HeroScene />
 </section>

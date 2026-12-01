@@ -14,21 +14,30 @@ import logo from "src/assets/images/logo.png?url";
   <div class="footer-block">
     <h3 class="footer-title">Мессенджеры</h3>
     <div class="footer-messangers-list">
-      <a href={data.telegram}><TelegramIcon /></a>
-      <a href={data.max}><MaxIcon /></a>
+      <a href={data.telegram}>
+        <TelegramIcon />
+      </a>
+      <a href={data.max}>
+        <MaxIcon />
+      </a>
     </div>
   </div>
   <div class="footer-block">
     <h3 class="footer-title">Контакты</h3>
-    <a class="footer-text" href={`mailto:${data.email}`}>{data.email}</a>
-    <a class="footer-text" href={`tel:${data.phoneLink}`}>{data.phone}</a>
+    <a class="footer-text" href={`mailto:${data.email}`}>
+      {data.email}
+    </a>
+    <a class="footer-text" href={`tel:${data.phoneLink}`}>
+      {data.phone}
+    </a>
   </div>
   <div class="footer-block">
     <h3 class="footer-title">Документы</h3>
-    <a class="footer-text" href="/privacy-policy">Политика конфиденциальности</a
+    <a
+      class="footer-text"
+      href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}policy/`}
     >
-    <a class="footer-text" href="/personal-data-policy"
-      >Политика обработки персональных данных</a
-    >
+      Политика обработки персональных данных
+    </a>
   </div>
 </footer>

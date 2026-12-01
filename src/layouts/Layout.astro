@@ -1,15 +1,16 @@
 ---
 import { Header, Footer, Contacts } from "src/components";
 import logo from "src/assets/images/logo.png?url";
+const { title = "RAENKO" } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" href={logo} />
-    <title>RAENKO</title>
+    <title>{title}</title>
   </head>
   <body>
     <Header />

@@ -4,6 +4,8 @@ import { Title } from "src/components";
 import checkboxOff from "src/assets/images/checkbox-off.svg?url";
 import checkboxOn from "src/assets/images/checkbox-on.svg?url";
 import Contacts from "./Contacts.astro";
+
+const leadEndpoint = import.meta.env.PUBLIC_LEAD_API || "/api/lead";
 ---
 
 <div class="feedback" id="feedback">
@@ -13,21 +15,47 @@ import Contacts from "./Contacts.astro";
   />
   <div class="feedback-container">
     <Contacts />
-    <form class="feedback-form">
-      <input class="feedback-input" type="text" placeholder="Имя" required />
+    <form class="feedback-form" method="post" data-lead-endpoint={leadEndpoint}>
+      <input
+        class="feedback-input"
+        name="name"
+        autocomplete="name"
+        aria-label="Имя"
+        placeholder="Имя"
+        maxlength="100"
+        required
+      />
       <input
         class="feedback-input"
         type="tel"
+        name="phone"
+        autocomplete="tel"
+        aria-label="Номер телефона"
+        maxlength="40"
         placeholder="Номер телефона"
         required
       />
       <input
         class="feedback-input"
         type="text"
+        name="contact"
+        aria-label="Telegram или MAX"
         placeholder="Telegram или MAX"
-        required
+        maxlength="100"
       />
-      <textarea class="feedback-textarea" placeholder="Расскажите о вашей задаче"
+      <input
+        type="text"
+        name="website"
+        tabindex="-1"
+        autocomplete="off"
+        hidden
+      />
+      <textarea
+        class="feedback-textarea"
+        name="message"
+        aria-label="Расскажите о вашей задаче"
+        maxlength="3000"
+        placeholder="Расскажите о вашей задаче"
       ></textarea>
       <div class="feedback-consent">
         <input
@@ -35,27 +63,92 @@ import Contacts from "./Contacts.astro";
           type="checkbox"
           id="consent"
           name="consent"
-          value="no"
           required
         />
         <label class="feedback-consent-label" for="consent">
           <span class="feedback-consent-icon" aria-hidden="true">
-            <img
-              class="checkbox-off"
-              src={checkboxOff}
-              alt=""
-            />
-            <img
-              class="checkbox-on"
-              src={checkboxOn}
-              alt=""
-            />
+            <img class="checkbox-off" src={checkboxOff} alt="" />
+            <img class="checkbox-on" src={checkboxOn} alt="" />
           </span>
-          <span>Согласен на обработку персональных данных</span>
+          <span>
+            Согласен на{" "}
+            <a
+              class="feedback-policy-link"
+              href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}policy/`}
+              target="_blank"
+              rel="noopener"
+            >
+              обработку персональных данных
+            </a>
+          </span>
         </label>
       </div>
-      <button class="feedback-button" type="submit">Отправить</button>
+      <button class="feedback-button" type="submit" disabled>
+        Отправить
+      </button>
+      <p class="feedback-status" role="status"></p>
+      <noscript>
+        Для отправки формы включите JavaScript или свяжитесь с нами по указанным
+        контактам.
+      </noscript>
       <p class="feedback-info">На связи с 9:00 по 20:00 каждый день</p>
     </form>
   </div>
 </div>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>(
+    "form[data-lead-endpoint]",
+  )) {
+    const button = form.querySelector<HTMLButtonElement>(
+      "button[type=submit]",
+    )!;
+    const status = form.querySelector<HTMLElement>(".feedback-status")!;
+    const endpoint = form.dataset.leadEndpoint!;
+    button.disabled = false;
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (button.disabled || !form.reportValidity()) return;
+
+      const fields = new FormData(form);
+      const data = {
+        name: String(fields.get("name") ?? "").trim(),
+        phone: String(fields.get("phone") ?? "").trim(),
+        contact: String(fields.get("contact") ?? "").trim(),
+        message: String(fields.get("message") ?? "").trim(),
+        page: location.pathname.split("/").pop() || "index.html",
+        website: String(fields.get("website") ?? ""),
+      };
+
+      if (!data.name || !data.phone) {
+        status.textContent = "Укажите имя и номер телефона.";
+        return;
+      }
+
+      button.disabled = true;
+      status.textContent = "Отправляем заявку…";
+
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+          signal: AbortSignal.timeout(15000),
+        });
+
+        if (!response.ok || (await response.json()).ok !== true) {
+          throw new Error("Lead API did not accept the request");
+        }
+
+        form.reset();
+        status.textContent = "Заявка отправлена. Скоро свяжемся с вами.";
+      } catch {
+        status.textContent =
+          "Не удалось отправить заявку. Попробуйте ещё раз или воспользуйтесь контактами рядом.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>

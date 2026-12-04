@@ -1,0 +1,211 @@
+---
+import "./Feedback.css";
+import { Title } from "src/components";
+import Contacts from "./Contacts.astro";
+
+const leadEndpoint = import.meta.env.PUBLIC_LEAD_API || "/api/lead";
+---
+
+<div class="feedback" id="feedback">
+  <Title
+    text="Связаться с нами"
+    subtitle="Расскажите о задаче — обсудим подходящее решение."
+  />
+  <div class="feedback-container">
+    <Contacts />
+    <form class="feedback-form" method="post" data-lead-endpoint={leadEndpoint}>
+      <label class="feedback-field">
+        <span>Имя</span>
+      <input
+        class="feedback-input"
+        name="name"
+        autocomplete="name"
+        aria-label="Имя"
+        placeholder="Как к вам обращаться"
+        maxlength="100"
+        required
+      />
+      </label>
+      <label class="feedback-field">
+        <span>Номер телефона</span>
+      <input
+        class="feedback-input"
+        type="tel"
+        name="phone"
+        autocomplete="tel"
+        aria-label="Номер телефона"
+        inputmode="tel"
+        maxlength="20"
+        pattern="(\+7 \([0-9]{3}\) [0-9]{3}-[0-9]{2}-[0-9]{2}|\+[1-9][0-9]{6,14})"
+        title="Введите номер полностью: +7 (999) 123-45-67 или международный номер с кодом страны"
+        placeholder="+7 (999) 123-45-67"
+        required
+      />
+      </label>
+      <label class="feedback-field">
+        <span>Telegram или MAX</span>
+      <input
+        class="feedback-input"
+        type="text"
+        name="contact"
+        aria-label="Telegram или MAX"
+        placeholder="Имя пользователя или ссылка"
+        maxlength="100"
+      />
+      </label>
+      <input
+        type="text"
+        name="website"
+        tabindex="-1"
+        autocomplete="off"
+        hidden
+      />
+      <label class="feedback-field">
+        <span>Ваша задача</span>
+      <textarea
+        class="feedback-textarea"
+        name="message"
+        aria-label="Расскажите о вашей задаче"
+        maxlength="3000"
+        placeholder="Расскажите, что хотите сделать"
+      ></textarea>
+      </label>
+      <div class="feedback-consent">
+        <input
+          class="feedback-consent-input"
+          type="checkbox"
+          id="consent"
+          name="consent"
+          required
+        />
+        <label class="feedback-consent-label" for="consent">
+          <span class="feedback-consent-icon" aria-hidden="true"></span>
+          <span>
+            Согласен на{" "}
+            <a
+              class="feedback-policy-link"
+              href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}policy/`}
+              target="_blank"
+              rel="noopener"
+            >
+              обработку персональных данных
+            </a>
+          </span>
+        </label>
+      </div>
+      <button class="feedback-button" type="submit" disabled>
+        Отправить
+      </button>
+      <p class="feedback-status" role="status"></p>
+      <noscript>
+        Для отправки формы включите JavaScript или свяжитесь с нами по указанным
+        контактам.
+      </noscript>
+      <p class="feedback-info">На связи с 9:00 по 20:00 каждый день</p>
+    </form>
+  </div>
+</div>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>(
+    "form[data-lead-endpoint]",
+  )) {
+    const button = form.querySelector<HTMLButtonElement>(
+      "button[type=submit]",
+    )!;
+    const status = form.querySelector<HTMLElement>(".feedback-status")!;
+    const endpoint = form.dataset.leadEndpoint!;
+    const phone = form.querySelector<HTMLInputElement>('input[name="phone"]')!;
+
+    phone.addEventListener("input", () => {
+      const cursor = phone.selectionStart ?? phone.value.length;
+      let beforeCursor = phone.value.slice(0, cursor).replace(/\D/g, "").length;
+      let digits = phone.value.replace(/\D/g, "");
+      if (phone.value.startsWith("+") && (!digits || digits[0] !== "7")) {
+        phone.value = `+${digits.slice(0, 15)}`;
+        phone.setSelectionRange(Math.min(beforeCursor + 1, phone.value.length), Math.min(beforeCursor + 1, phone.value.length));
+        return;
+      }
+      if (!digits) {
+        phone.value = "";
+        return;
+      }
+      if (digits[0] === "8") digits = `7${digits.slice(1)}`;
+      else if (digits[0] !== "7") {
+        digits = `7${digits}`;
+        beforeCursor++;
+      }
+      digits = digits.slice(0, 11);
+      const rest = digits.slice(1);
+      phone.value = "+7" + (rest ? ` (${rest.slice(0, 3)}` : "") +
+        (rest.length >= 3 ? ")" : "") +
+        (rest.length > 3 ? ` ${rest.slice(3, 6)}` : "") +
+        (rest.length > 6 ? `-${rest.slice(6, 8)}` : "") +
+        (rest.length > 8 ? `-${rest.slice(8, 10)}` : "");
+      let position = 0;
+      let seen = 0;
+      while (position < phone.value.length && seen < beforeCursor) {
+        if (/\d/.test(phone.value[position])) seen++;
+        position++;
+      }
+      phone.setSelectionRange(position, position);
+    });
+
+    phone.addEventListener("beforeinput", (event) => {
+      if (event.inputType !== "deleteContentBackward") return;
+      const start = phone.selectionStart;
+      if (start === null || start !== phone.selectionEnd || start === 0 || /\d/.test(phone.value[start - 1])) return;
+      let digit = start - 1;
+      while (digit >= 0 && !/\d/.test(phone.value[digit])) digit--;
+      if (digit < 0) return;
+      event.preventDefault();
+      phone.setRangeText("", digit, start, "start");
+      phone.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    button.disabled = false;
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (button.disabled || !form.reportValidity()) return;
+
+      const fields = new FormData(form);
+      const data = {
+        name: String(fields.get("name") ?? "").trim(),
+        phone: String(fields.get("phone") ?? "").trim(),
+        contact: String(fields.get("contact") ?? "").trim(),
+        message: String(fields.get("message") ?? "").trim(),
+        page: location.pathname.split("/").pop() || "index.html",
+        website: String(fields.get("website") ?? ""),
+      };
+
+      if (!data.name || !data.phone) {
+        status.textContent = "Укажите имя и номер телефона.";
+        return;
+      }
+
+      button.disabled = true;
+      status.textContent = "Отправляем заявку…";
+
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+          signal: AbortSignal.timeout(15000),
+        });
+
+        if (!response.ok || (await response.json()).ok !== true) {
+          throw new Error("Lead API did not accept the request");
+        }
+
+        form.reset();
+        status.textContent = "Заявка отправлена. Скоро свяжемся с вами.";
+      } catch {
+        status.textContent =
+          "Не удалось отправить заявку. Попробуйте ещё раз или воспользуйтесь контактами рядом.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>

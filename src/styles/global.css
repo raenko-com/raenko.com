@@ -12,17 +12,16 @@
 
 * {
     box-sizing: border-box;
-    outline: none;
     border: none;
     background: none;
     margin: 0;
     padding: 0;
     text-decoration: none;
-    font-family: Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
-    color: var(--text-color)
 }
 
 body {
+    font-family: Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--text-color);
     background-color: var(--background-secondary-color);
     display: flex;
     flex-direction: column;
@@ -35,4 +34,34 @@ body {
     background-attachment: fixed;
     background-size: 100vw 100vh;
     background-repeat: no-repeat;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+a, button {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 3px;
+}
+
+.copy-status {
+    position: fixed;
+    z-index: 110;
+    bottom: 105px;
+    right: 20px;
+    max-width: min(320px, calc(100vw - 40px));
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--secondary-deep-color);
+    color: white;
+    box-shadow: 0 8px 24px rgb(34 28 92 / 20%);
+}
+
+.copy-status:empty {
+    display: none;
 }

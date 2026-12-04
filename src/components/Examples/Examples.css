@@ -33,22 +33,42 @@
     display: none;
 }
 
+.examples-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.examples-counter {
+    min-width: 48px;
+    text-align: center;
+    color: var(--text-secondary-color);
+    font-weight: 700;
+}
+
 .examples-arrow {
-    position: absolute;
-    z-index: 1;
-    top: min(390px, max(90px, 26vw));
     display: grid;
-    width: 60px;
-    height: 60px;
-    padding: 12px;
+    width: 44px;
+    height: 44px;
+    padding: 13px;
     place-items: center;
-    transform: translateY(-50%);
+    border: 1px solid #dedcf3;
+    border-radius: 50%;
+    background: var(--background-color);
     cursor: pointer;
     transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.examples-arrow:hover {
-    transform: translateY(-50%) scale(1.08);
+.examples-arrow:hover:not(:disabled) {
+    background: #efedff;
+    transform: translateY(-2px);
+}
+
+.examples-arrow:disabled {
+    opacity: 0.4;
+    cursor: default;
 }
 
 .examples-arrow svg {
@@ -61,16 +81,8 @@
     color: var(--secondary-color);
 }
 
-.examples-arrow-prev {
-    left: 0;
-}
-
 .examples-arrow-prev svg {
     transform: rotate(180deg);
-}
-
-.examples-arrow-next {
-    right: 0;
 }
 
 .example-card {
@@ -79,6 +91,12 @@
     flex-direction: column;
     gap: 0;
     scroll-snap-align: start;
+    min-width: 0;
+    padding: clamp(14px, 2vw, 24px);
+    border: 1px solid #dedcf3;
+    border-radius: 24px;
+    background: var(--background-color);
+    box-shadow: 0 8px 24px rgb(34 28 92 / 8%);
 }
 
 .example-visual {
@@ -95,9 +113,9 @@
 
 .example-content {
     display: flex;
+    flex-direction: column;
     align-items: flex-start;
-    justify-content: space-between;
-    gap: 28px;
+    gap: 16px;
     margin-top: clamp(20px, 3vw, 32px);
 }
 
@@ -134,24 +152,18 @@
     filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.1));
 }
 
+.example-link {
+    color: var(--secondary-color);
+    font-weight: 700;
+}
+
+.example-link:hover {
+    text-decoration: underline;
+}
+
 @media (max-width: 700px) {
     .examples-container {
         gap: 28px;
-    }
-
-    .examples-arrow {
-        top: 26vw;
-        width: 40px;
-        height: 40px;
-        padding: 11px;
-    }
-
-    .examples-arrow-prev {
-        left: 8px;
-    }
-
-    .examples-arrow-next {
-        right: 8px;
     }
 
     .example-visual {

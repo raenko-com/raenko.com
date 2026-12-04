@@ -1,0 +1,51 @@
+---
+import Title from "../Title/Title.astro";
+import "./Calculator.css";
+---
+
+<section class="rc" id="calculator" aria-labelledby="rc-title">
+  <div class="rc-container">
+    <Title
+      text="Сколько стоит ваш проект"
+      subtitle="Отметьте, что нужно, и сразу увидите ориентир по цене и срокам. Это займёт около минуты."
+    />
+    <div class="rc-layout">
+      <div class="rc-main">
+        <div class="rc-panel" data-step="1">
+          <h3 class="rc-h">Что вы хотите запустить или улучшить?</h3>
+          <p class="rc-sub">Можно выбрать несколько направлений</p>
+          <div class="rc-cards" id="rc-cards"></div>
+          <div class="rc-nav">
+            <button class="rc-btn rc-btn-primary" id="rc-next" type="button" disabled>Дальше <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <div class="rc-panel" data-step="2" hidden>
+          <h3 class="rc-h">Уточните, что нужно</h3>
+          <p class="rc-sub">Мы отметили самое частое, поправьте под себя</p>
+          <div id="rc-groups"></div>
+          <div class="rc-nav">
+            <button class="rc-btn rc-btn-ghost" id="rc-back" type="button"><span aria-hidden="true">←</span> Назад</button>
+          </div>
+        </div>
+      </div>
+      <aside class="rc-sum" id="rc-sum" aria-live="polite">
+        <p class="rc-sum-t">Предварительная оценка</p>
+        <div class="rc-total" id="rc-total">—</div>
+        <div class="rc-time" id="rc-time">Выберите направление, и мы покажем ориентир</div>
+        <ul class="rc-lines" id="rc-lines"></ul>
+        <ul class="rc-notes" id="rc-notes"></ul>
+        <button class="rc-btn rc-btn-cta" id="rc-cta" type="button" disabled>Обсудить проект <span aria-hidden="true">→</span></button>
+        <p class="rc-fine">Это ориентир, а не оферта. Точную стоимость и срок назовём после короткого созвона.</p>
+      </aside>
+    </div>
+    <noscript>Для расчёта стоимости включите JavaScript или свяжитесь с нами напрямую.</noscript>
+  </div>
+  <div class="rc-bar" id="rc-bar" hidden>
+    <div class="rc-bar-txt"><span class="rc-bar-t">Оценка</span><b id="rc-bar-total">—</b></div>
+    <a class="rc-btn rc-btn-primary rc-bar-btn" href="#rc-sum">Итог</a>
+  </div>
+</section>
+
+<script>
+  import "./calculator.js";
+</script>

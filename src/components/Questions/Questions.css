@@ -3,7 +3,7 @@
     flex-direction: column;
     align-items: center;
     gap: 50px;
-    padding: 50px;
+    padding: clamp(15px, 5vw, 50px);
     width: 100%;
     max-width: 1440px;
 }
@@ -19,7 +19,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 30px;
+    padding: clamp(18px, 3vw, 30px);
     border-radius: 20px;
     background: color-mix(in srgb, var(--background-color) 50%, transparent);
     backdrop-filter: blur(12px);
@@ -65,11 +65,12 @@
 }
 
 .question-answer {
-    font-size: 1.25rem;
+    font-size: 1rem;
+    line-height: 1.55;
 }
 
 @media (max-width: 600px) {
     .question-title {
-        flex-direction: column;
+        align-items: flex-start;
     }
 }

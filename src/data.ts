@@ -36,32 +36,32 @@ export const data = {
   maxUsername: "Алексей",
   telegram: "https://t.me/a_raenko",
   telegramUsername: "@a_raenko",
-  title: "Сайты, ИИ, боты и автоматизация",
-  description: "Решения, которые берут рутинные задачи бизнеса на себя",
+  title: "Меньше рутины, больше времени на бизнес",
+  description: "Помогаем не терять заявки и освобождаем команду от повторяющихся задач. Подберём решение под ваши цели и бюджет.",
   contacts: [
     {
       icon: smallPhoneIcon,
       link: "tel:+79281788808",
-      name: "Телефон",
-      description: "С 9:00 до 20:00",
+      name: "+7 (928) 178-88-08",
+      description: "Телефон · с 9:00 до 20:00",
     },
     {
       icon: emailIcon,
       link: "mailto:info@raenko.com",
-      name: "Email",
-      description: "Ответим в течение дня",
+      name: "info@raenko.com",
+      description: "Почта · ответим в течение дня",
     },
     {
       icon: telegramIcon,
       link: "https://t.me/a_raenko",
-      name: "Telegram",
-      description: "@a_raenko",
+      name: "@a_raenko",
+      description: "Telegram",
     },
     {
       icon: maxIcon,
       link: "https://max.ru/u/f9LHodD0cOJVyfwOeC8XY_paJkoN12yPvZuUV8yiQBkmuO7Xb2Y3rlfm6Hg",
-      name: "MAX",
-      description: "Алексей",
+      name: "Алексей",
+      description: "MAX",
     },
     {
       icon: feedbackIcon,
@@ -72,6 +72,7 @@ export const data = {
   ],
   services: [
     {
+      id: "site",
       title: "Сайт",
       icon: siteIcon,
       description: "Лендинги, визитки и сайты с каталогом",
@@ -80,6 +81,7 @@ export const data = {
       tags: ["Лендинг", "Каталог", "Аналитика"],
     },
     {
+      id: "bots",
       title: "Боты в Telegram и MAX",
       icon: botIcon,
       description: "Принимают заявки, записи и оплату 24/7",
@@ -88,6 +90,7 @@ export const data = {
       tags: ["Telegram", "MAX", "Запись"],
     },
     {
+      id: "automation",
       title: "Автоматизация и интеграции",
       icon: gearIcon,
       description: "Заявки сами попадают в Telegram, таблицу или CRM",
@@ -96,6 +99,7 @@ export const data = {
       tags: ["amoCRM", "Битрикс24", "1С"],
     },
     {
+      id: "ai",
       title: "ИИ для бизнеса",
       icon: businessIcon,
       description: "Нейросети разбирают заявки и готовят ответы",
@@ -104,6 +108,7 @@ export const data = {
       tags: ["Заявки", "Звонки", "КП"],
     },
     {
+      id: "support",
       title: "Поддержка и безопасность",
       icon: terminalIcon,
       description: "Следим за сайтом и ботами, делаем бэкапы",
@@ -112,6 +117,7 @@ export const data = {
       tags: ["Мониторинг", "Бэкапы", "Доработки"],
     },
     {
+      id: "promo",
       title: "Продвижение",
       icon: shareIcon,
       description: "Директ, Карты, 2ГИС и аналитика заявок",
@@ -218,6 +224,7 @@ export const data = {
   examples: [
     {
       title: "ЭТрН",
+      link: "https://ipraenko.ru/etrn/",
       image: etrnExample,
       imageAlt: "ЭТрН",
       description:
@@ -226,6 +233,7 @@ export const data = {
     },
     {
       title: "XmelTunnel",
+      link: "https://github.com/igorxmel/XmelTunnel",
       image: xmeltunnelExample,
       imageAlt: "XmelTunnel",
       description:
@@ -234,6 +242,7 @@ export const data = {
     },
     {
       title: "Food",
+      link: "https://food.ipraenko.ru/",
       image: foodExample,
       imageAlt: "Food",
       description:
@@ -242,6 +251,7 @@ export const data = {
     },
     {
       title: "ZapretXmel",
+      link: "https://github.com/igorxmel/ZapretXmel",
       image: zapretXmelExample,
       imageAlt: "ZapretXmel",
       description:
@@ -250,6 +260,7 @@ export const data = {
     },
     {
       title: "Сайт курса",
+      link: "https://marinaorlova.pro/",
       image: courseExample,
       imageAlt: "Сайт курса",
       description:

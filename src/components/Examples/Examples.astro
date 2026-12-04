@@ -23,12 +23,13 @@ import ArrowRight from "src/assets/images/arrow-right.svg";
               imageAlt={example.imageAlt}
               description={example.description}
               tags={example.tags}
+              link={example.link}
             />
           ))
         }
       </div>
       {data.examples.length > 1 && (
-        <>
+        <div class="examples-controls">
           <button
             class="examples-arrow examples-arrow-prev"
             type="button"
@@ -37,6 +38,7 @@ import ArrowRight from "src/assets/images/arrow-right.svg";
           >
             <ArrowRight />
           </button>
+          <span class="examples-counter" data-examples-counter aria-live="polite"></span>
           <button
             class="examples-arrow examples-arrow-next"
             type="button"
@@ -45,7 +47,7 @@ import ArrowRight from "src/assets/images/arrow-right.svg";
           >
             <ArrowRight />
           </button>
-        </>
+        </div>
       )}
     </div>
   </div>
@@ -56,6 +58,7 @@ import ArrowRight from "src/assets/images/arrow-right.svg";
     const track = carousel.querySelector<HTMLElement>("[data-examples-track]");
     const previous = carousel.querySelector<HTMLButtonElement>("[data-examples-prev]");
     const next = carousel.querySelector<HTMLButtonElement>("[data-examples-next]");
+    const counter = carousel.querySelector<HTMLElement>("[data-examples-counter]");
 
     if (!track || !previous || !next) return;
 
@@ -68,11 +71,18 @@ import ArrowRight from "src/assets/images/arrow-right.svg";
     let targetIndex = 0;
     let scrollTimeout = 0;
 
+    const updateControls = () => {
+      previous.disabled = targetIndex === 0;
+      next.disabled = targetIndex === cards.length - 1;
+      if (counter) counter.textContent = `${targetIndex + 1} / ${cards.length}`;
+    };
+
     const scrollByCard = (direction: -1 | 1) => {
       const step = getStep();
       if (!step || cards.length < 2) return;
 
-      targetIndex = (targetIndex + direction + cards.length) % cards.length;
+      targetIndex = Math.max(0, Math.min(cards.length - 1, targetIndex + direction));
+      updateControls();
       track.scrollTo({ left: targetIndex * step, behavior: "smooth" });
     };
 
@@ -83,7 +93,9 @@ import ArrowRight from "src/assets/images/arrow-right.svg";
       scrollTimeout = window.setTimeout(() => {
         const step = getStep();
         targetIndex = step ? Math.round(track.scrollLeft / step) : 0;
+        updateControls();
       }, 120);
     }, { passive: true });
+    updateControls();
   });
 </script>

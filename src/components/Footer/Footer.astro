@@ -2,42 +2,58 @@
 import "./Footer.css";
 import MaxIcon from "src/assets/images/max.svg";
 import TelegramIcon from "src/assets/images/telegram.svg";
+import EmailIcon from "src/assets/images/email.svg";
 import { data } from "src/data";
 import logo from "src/assets/images/logo.png?url";
+
+const home = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 
 <footer class="footer">
-  <div class="footer-logo-container">
-    <img class="footer-logo" src={logo} alt="Logo" />
-    <h2 class="footer-name">RAENKO</h2>
-  </div>
-  <div class="footer-block">
-    <h3 class="footer-title">Мессенджеры</h3>
-    <div class="footer-messangers-list">
-      <a href={data.telegram}>
-        <TelegramIcon />
-      </a>
-      <a href={data.max}>
-        <MaxIcon />
-      </a>
+  <div class="footer-container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo-container" href={home}>
+          <img class="footer-logo" src={logo} alt="" />
+          <span class="footer-name">RAENKO</span>
+        </a>
+        <p>Сайты, боты, автоматизация и ИИ для бизнеса. Работаем по договору с фиксированной ценой.</p>
+        <div class="footer-social">
+          <a href={data.telegram} aria-label="Telegram" target="_blank" rel="noopener noreferrer"><TelegramIcon /></a>
+          <a href={data.max} aria-label="MAX" target="_blank" rel="noopener noreferrer"><MaxIcon /></a>
+          <a href={`mailto:${data.email}`} aria-label="Почта"><EmailIcon /></a>
+        </div>
+      </div>
+      <nav class="footer-block" aria-label="Услуги">
+        <h2 class="footer-title">Услуги</h2>
+        <ul>
+          {data.services.map((service) => (
+            <li><a href={`${home}#service-${service.id}`}>{service.title}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <nav class="footer-block" aria-label="Компания">
+        <h2 class="footer-title">Компания</h2>
+        <ul>
+          <li><a href={`${home}#examples`}>Примеры решений</a></li>
+          <li><a href={`${home}#team`}>Команда</a></li>
+          <li><a href={`${home}#process`}>Как мы работаем</a></li>
+          <li><a href={`${home}#questions`}>Вопросы</a></li>
+          <li><a href={`${home}#calculator`}>Калькулятор</a></li>
+        </ul>
+      </nav>
+      <div class="footer-block">
+        <h2 class="footer-title">Контакты</h2>
+        <ul>
+          <li><a href={`tel:${data.phoneLink}`}>{data.phone}</a></li>
+          <li><a href={`mailto:${data.email}`}>{data.email}</a></li>
+          <li><a href={`${home}policy/`}>Политика обработки персональных данных</a></li>
+        </ul>
+      </div>
     </div>
-  </div>
-  <div class="footer-block">
-    <h3 class="footer-title">Контакты</h3>
-    <a class="footer-text" href={`mailto:${data.email}`}>
-      {data.email}
-    </a>
-    <a class="footer-text" href={`tel:${data.phoneLink}`}>
-      {data.phone}
-    </a>
-  </div>
-  <div class="footer-block">
-    <h3 class="footer-title">Документы</h3>
-    <a
-      class="footer-text"
-      href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}policy/`}
-    >
-      Политика обработки персональных данных
-    </a>
+    <div class="footer-bottom">
+      <span>© {new Date().getFullYear()} RAENKO. ИП Раенко А.</span>
+      <span>raenko.com</span>
+    </div>
   </div>
 </footer>

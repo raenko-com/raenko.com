@@ -17,5 +17,30 @@ const { title = "RAENKO" } = Astro.props;
     <slot />
     <Contacts />
     <Footer />
+    <div class="copy-status" role="status" aria-live="polite"></div>
   </body>
 </html>
+
+<script>
+  const status = document.querySelector<HTMLElement>(".copy-status");
+  let statusTimeout = 0;
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="tel:"], a[href^="mailto:"]').forEach((link) => {
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      link.title = "Нажмите, чтобы скопировать";
+    }
+    link.addEventListener("click", async (event) => {
+      if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+      event.preventDefault();
+      const value = link.getAttribute("href")?.replace(/^(tel:|mailto:)/, "");
+      if (!value || !status) return;
+      try {
+        await navigator.clipboard.writeText(value);
+        status.textContent = "Скопировано";
+      } catch {
+        status.textContent = `Не удалось скопировать. Выделите и скопируйте: ${value}`;
+      }
+      window.clearTimeout(statusTimeout);
+      statusTimeout = window.setTimeout(() => { status.textContent = ""; }, 5000);
+    });
+  });
+</script>

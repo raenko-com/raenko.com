@@ -3,6 +3,7 @@ import "./Services.css";
 import ArrowRight from "src/assets/images/arrow-right.svg";
 
 export interface ServiceProps {
+  id: string;
   title: string;
   icon: string;
   background: string;
@@ -11,11 +12,11 @@ export interface ServiceProps {
   tags: string[];
 }
 
-const { title, icon, background, description, cost, tags } =
+const { id, title, icon, background, description, cost, tags } =
   Astro.props as ServiceProps;
 ---
 
-<a href="#feedback" class="service-container" style={`background-image: ${background}`}>
+<a id={`service-${id}`} href="#feedback" class="service-container" style={`background-image: ${background}`}>
   <div class="service-header">
     <img src={icon} alt={title} class="service-icon" />
     <h3 class="service-title">{title}</h3>

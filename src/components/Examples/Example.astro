@@ -5,9 +5,10 @@ export interface ExampleProps {
   imageAlt: string;
   description: string;
   tags: string[];
+  link: string;
 }
 
-const { title, image, imageAlt, description, tags } =
+const { title, image, imageAlt, description, tags, link } =
   Astro.props as ExampleProps;
 ---
 
@@ -23,5 +24,8 @@ const { title, image, imageAlt, description, tags } =
     <ul class="example-tags" aria-label="Тип проекта">
       {tags.map((tag) => <li class="example-tag">{tag}</li>)}
     </ul>
+    <a class="example-link" href={link} target="_blank" rel="noopener noreferrer">
+      Смотреть проект <span aria-hidden="true">↗</span>
+    </a>
   </div>
 </article>
